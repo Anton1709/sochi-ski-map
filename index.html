@@ -165,14 +165,27 @@
       width: 267px;
     }
     #search-results {
+      display: block;
+      width: 267px;
+      min-width: 0;
+      box-sizing: border-box;
       background: #fff;
       border: 1px solid #ccc;
       max-height: 120px;
+      overflow-x: hidden;
       overflow-y: auto;
       margin-bottom: 8px;
     }
     #search-results div {
-      padding: 4px;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      min-height: 36px;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
       cursor: pointer;
     }
     #search-results div:hover {
@@ -212,9 +225,9 @@
       display: none;
     }
     .snow {
-      position: absolute;
-      right: 7px;
-      top: 186px;
+      position: relative;
+      right: auto;
+      top: auto;
       width: 30px;
       height: 30px;
       background-color: rgb(99, 99, 99);
@@ -247,35 +260,102 @@
     #snowControl:checked + .snow svg path {
       fill: rgb(255, 255, 255);
     }
-    #style-toggle {
+    .season-switch {
+      --season-accent: #4d8bff;
       position: absolute;
-      width: 75px;
-      padding: 6px;
-      margin-bottom: 8px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-family: Helvetica, Arial, sans-serif;
-      font-weight: bold;
-      font-size: 14px;
-      z-index: 5;
       top: 10px;
-      left: 248px;
+      left: 110px; /* 30px после кнопки меню */
+      z-index: 5;
+      width: 112px;
+      height: 30px; /* ровно как кнопка меню легенды */
+      box-sizing: border-box;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 16px;
+      background: var(--season-accent);
+      box-shadow: 0 2px 5px rgba(0,0,0,.2);
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .25s ease;
     }
-    #style-toggle option[value="winter"] {
-      background-color: #e0f0ff;
-      color: #0055aa;
+    .season-switch.summer { --season-accent: #e99a2b; }
+    .season-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--season-accent);
     }
-    #style-toggle option[value="summer"] {
-      background-color: #fff8dc;
-      color: #ff9900;
-    }
-    #style-toggle.winter {
-      background-color: #4d8bff;
+    .season-switch-label {
+      position: absolute;
+      top: 0;
+      right: 12px;
+      bottom: 0;
+      left: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #fff;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      line-height: 1;
+      pointer-events: none;
+      transition: left .25s ease, right .25s ease;
     }
-    #style-toggle.summer {
-      background-color: #ff9900;
-      color: #fff;
+    .season-switch.summer .season-switch-label {
+      right: 38px;
+      left: 12px;
+    }
+    .season-switch-thumb {
+      position: absolute;
+      z-index: 2;
+      top: 2px;
+      left: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,.22);
+      transform: translateX(0) rotate(0deg);
+      transition: transform .55s cubic-bezier(.34,1.35,.64,1);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .season-switch.summer .season-switch-thumb {
+      transform: translateX(82px) rotate(360deg);
+    }
+    .season-switch:focus-visible {
+      outline: 2px solid #173b5b;
+      outline-offset: 3px;
+    }
+    .season-icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: var(--season-accent);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity .15s ease;
+    }
+    .summer-icon { display: none; }
+    .season-switch.summer .winter-icon { display: none; }
+    .season-switch.summer .summer-icon { display: block; }
+    @media (max-width: 420px) {
+      .season-switch {
+        left: 70px;
+        width: 106px;
+        height: 30px;
+      }
+      .season-switch.summer .season-switch-thumb {
+        transform: translateX(76px) rotate(360deg);
+      }
     }
     .button {
             position: absolute;
@@ -297,6 +377,51 @@
         .button:hover {
             background-color: #06b300;
         }
+        .custom-map-tools {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            margin-top: 0;
+        }
+        .custom-map-tools .button {
+            position: relative;
+            top: auto;
+            right: auto;
+            box-sizing: border-box;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            margin: 0;
+            padding: 7px;
+            flex: 0 0 34px;
+        }
+        .custom-map-tools .button svg {
+            display: block;
+            width: 10px;
+            height: 15px;
+            flex: 0 0 auto;
+        }
+        .custom-map-tools #snow_button {
+            position: relative;
+            top: auto;
+            right: auto;
+            width: 34px;
+            height: 34px;
+            margin: 10px 0 0;
+            padding: 0;
+            flex: 0 0 34px;
+        }
+        .custom-map-tools .snow {
+            position: relative;
+            top: auto;
+            right: auto;
+            box-sizing: border-box;
+            display: flex;
+            width: 34px;
+            height: 34px;
+            margin: 0;
+        }
         .button svg {
             width: 12px;
             height: 12px;
@@ -304,52 +429,378 @@
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            inset: 0;
+            padding: 24px;
+            box-sizing: border-box;
+            background: rgba(13, 27, 42, .62);
+            backdrop-filter: blur(5px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
         }
         .modal-content {
-            background-color: white;
-            padding: 20px;
-            border-radius: 5px;
-            width: 300px;
+            box-sizing: border-box;
+            width: min(760px, 100%);
+            max-height: min(88vh, 900px);
+            overflow-y: auto;
+            overflow-x: hidden;
             position: relative;
+            clip-path: inset(0 round 18px);
+            scrollbar-gutter: stable;
+            padding: 34px 40px 28px;
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 18px;
+            background: #fff;
+            color: #263445;
             text-align: left;
+            box-shadow: 0 24px 70px rgba(0,0,0,.28);
         }
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            margin: 16px 0;
+            background: transparent;
+            border-radius: 10px;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            border: 2px solid #fff;
+            border-radius: 10px;
+            background: #aeb8c2;
+        }
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #8795a3;
+        }
+        .modal-content {
+            scrollbar-width: thin;
+            scrollbar-color: #aeb8c2 transparent;
+        }
+        .modal-content h2, .modal-content h3, .modal-content h4,
+        .modal-content p { margin-top: 0; }
+        .modal-heading {
+            padding: 4px 38px 22px 0;
+            border-bottom: 1px solid #e8edf2;
+        }
+        .modal-eyebrow {
+            display: inline-block;
+            margin-bottom: 9px;
+            color: #3977a8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .modal-heading h2 {
+            margin-bottom: 10px;
+            color: #172d43;
+            font-size: clamp(24px, 4vw, 32px);
+            line-height: 1.15;
+        }
+        .modal-lead {
+            max-width: 620px;
+            margin-bottom: 0;
+            color: #5d6d7d;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+        .modal-section { padding: 21px 0 2px; }
+        .modal-section h3 {
+            margin-bottom: 11px;
+            color: #203b55;
+            font-size: 18px;
+        }
+        .modal-section > p {
+            color: #465667;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+        .modal-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .modal-feature {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 14px;
+            border: 1px solid #e7edf3;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        .modal-feature-mark {
+            display: grid;
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 10px;
+            background: #e8f1f8;
+            color: #316b96;
+            font-size: 18px;
+        }
+        .winter-mark { background: #e5f3fc; color: #2685c4; }
+        .summer-mark { background: #fff2d9; color: #d58a19; }
+        .modal-feature h4 {
+            margin: 1px 0 5px;
+            color: #263d53;
+            font-size: 14px;
+        }
+        .modal-feature p {
+            margin: 0;
+            color: #607080;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .modal-section.modal-howto {
+            padding-top: 18px;
+            margin-top: 18px;
+        }
+        .modal-howto {
+            padding: 18px 20px 10px;
+            border-radius: 12px;
+            background: #f2f6f9;
+        }
+        .modal-howto ul {
+            margin: 0;
+            padding-left: 19px;
+        }
+        .modal-howto li {
+            margin-bottom: 7px;
+            color: #4a5b6b;
+            font-size: 13px;
+            line-height: 1.5;
+            cursor: default;
+        }
+        .modal-credits {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e8edf2;
+        }
+        .modal-credits p {
+            margin: 0 0 5px;
+            color: #687786;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .modal-author { text-align: right; }
         .close {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 20px;
+            top: 17px;
+            right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #f0f3f6;
+            color: #536273;
+            font-family: Arial, sans-serif;
+            font-size: 23px;
+            font-weight: 400;
+            line-height: 1;
+            text-align: center;
             cursor: pointer;
-            color: #333;
         }
-        .close:hover {
-            color: #000;
+        .close:hover { background: #e2e9ef; color: #172d43; }
+        @media (max-width: 600px) {
+            .modal { padding: 12px; }
+            .modal-content { padding: 26px 20px 20px; max-height: 92vh; }
+            .modal-feature-grid { grid-template-columns: 1fr; }
+            .modal-credits { flex-direction: column; }
+            .modal-author { text-align: left; }
         }
-        p {
-            margin: 10px 0;
-            font-size: 14px;
-            font-weight: 500;
-        }
+
+    /* Адаптация карты для телефонов и небольших планшетов */
+    @media (max-width: 700px) {
+      #toggle-legend-btn {
+        top: max(10px, env(safe-area-inset-top));
+        left: max(10px, env(safe-area-inset-left));
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+      }
+      #toggle-legend-btn .line { width: 17px; }
+
+      .season-switch {
+        top: max(10px, env(safe-area-inset-top));
+        left: 60px;
+        width: 112px;
+        height: 40px;
+        border-radius: 21px;
+      }
+      .season-switch-thumb {
+        top: 6px;
+        left: 6px;
+        width: 26px;
+        height: 26px;
+      }
+      .season-switch.summer .season-switch-thumb {
+        transform: translateX(72px) rotate(360deg);
+      }
+      .season-switch-label {
+        left: 39px;
+        right: 10px;
+        font-size: 11px;
+      }
+      .season-switch.summer .season-switch-label {
+        left: 10px;
+        right: 39px;
+      }
+
+      #legend {
+        top: auto;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: calc(100vw - 20px);
+        max-width: 520px;
+        max-height: min(58dvh, 560px);
+        padding: 14px;
+        border-radius: 16px;
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 8;
+        box-shadow: 0 6px 24px rgba(0,0,0,.22);
+      }
+      #legend.hidden {
+        transform: translateY(24px);
+      }
+      label.legend-title-label {
+        font-size: 16px;
+        margin-block-start: 0.35em;
+        margin-block-end: 0.65em;
+      }
+      #search-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        font-size: 16px;
+        padding: 10px;
+      }
+      #search-results {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        max-height: 160px;
+        box-sizing: border-box;
+      }
+      #search-results div {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        font-size: 15px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      #object-list { min-height: 0; }
+      summary { min-height: 36px; font-size: 15px; }
+      li { padding: 5px 6px; font-size: 14px; }
+
+      #custom-popup {
+        position: fixed;
+        left: 10px !important;
+        right: 10px;
+        top: auto !important;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: auto;
+        max-width: 520px;
+        max-height: min(44dvh, 420px);
+        box-sizing: border-box;
+        overflow-y: auto;
+        padding: 14px;
+        z-index: 9;
+        border-radius: 16px;
+        box-shadow: 0 6px 24px rgba(0,0,0,.24);
+      }
+      #custom-popup img {
+        max-height: 180px;
+        object-fit: cover;
+      }
+      #custom-popup h3 {
+        font-size: 18px;
+        line-height: 1.25;
+        padding-right: 22px;
+      }
+
+      .custom-map-tools { gap: 8px; }
+      .custom-map-tools .button,
+      .custom-map-tools #snow_button,
+      .custom-map-tools .snow {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        flex-basis: 40px;
+      }
+      .custom-map-tools #snow_button { margin-top: 0; }
+      .custom-map-tools .button svg { width: 10px; height: 15px; }
+      .custom-map-tools .snow svg { width: 21px; }
+
+      .mapboxgl-ctrl-top-right { top: max(0px, env(safe-area-inset-top)); right: max(5px, env(safe-area-inset-right)); }
+      .mapboxgl-ctrl-top-left { top: max(0px, env(safe-area-inset-top)); }
+      .mapboxgl-ctrl-bottom-right { bottom: max(5px, env(safe-area-inset-bottom)); right: 5px; }
+      .mapboxgl-ctrl-group button { width: 38px; height: 38px; }
+
+      .modal { padding: 8px; }
+      .modal-content {
+        width: 100%;
+        max-height: calc(100dvh - 16px);
+        padding: 26px 18px 20px;
+        border-radius: 14px;
+      }
+      .modal-heading { padding-right: 30px; }
+      .modal-heading h2 { font-size: clamp(22px, 6vw, 28px); }
+      .modal-lead { font-size: 14px; }
+      .modal-section { padding-top: 16px; }
+      .modal-feature { padding: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .season-switch { width: 106px; }
+      .season-switch.summer .season-switch-thumb { transform: translateX(66px) rotate(360deg); }
+      #legend { max-height: 62dvh; }
+      .custom-map-tools .button,
+      .custom-map-tools #snow_button,
+      .custom-map-tools .snow { width: 36px; height: 36px; min-width: 36px; flex-basis: 36px; }
+    }
+
+    @media (max-height: 520px) and (max-width: 900px) {
+      #legend { max-height: 46dvh; }
+      #custom-popup { max-height: 42dvh; }
+      #custom-popup img { max-height: 120px; }
+    }
   </style>
 </head>
 <body>
   <div id="map">
-    <button id="toggle-legend-btn" class="burger-btn" aria-label="Toggle Legend">
+    <button id="toggle-legend-btn" class="burger-btn" aria-label="Показать условные обозначения" aria-expanded="true" type="button">
       <span class="line top"></span>
       <span class="line middle"></span>
       <span class="line bottom"></span>
     </button>
-    <select id="style-toggle">
-      <option value="winter">ЗИМА</option>
-      <option value="summer">ЛЕТО</option>
-    </select>
+    <div id="style-toggle" class="season-switch winter" role="switch"
+         tabindex="0" aria-checked="true"
+         aria-label="Сезонное оформление. Нажмите, чтобы переключить сезон.">
+      <span class="season-switch-track" aria-hidden="true"></span>
+      <span class="season-switch-label" aria-hidden="true">ЗИМА</span>
+      <span class="season-switch-thumb" aria-hidden="true">
+        <svg class="season-icon winter-icon" viewBox="0 0 24 24" focusable="false">
+          <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M8.5 3.9 12 6l3.5-2.1M8.5 20.1 12 18l3.5 2.1M3.5 10.5 7 7l-.5-4M20.5 13.5 17 17l.5 4M3.5 13.5 7 17l-.5 4M20.5 10.5 17 7l.5-4"/>
+        </svg>
+        <svg class="season-icon summer-icon" viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+        </svg>
+      </span>
+    </div>
     <div id="legend">
       <label class="legend-title-label">Условные обозначения</label>
       <label for="search-input">Поиск объектов:</label>
@@ -363,17 +814,94 @@
           <path d="M2.2285,4.3467H.2422v-1.3154H3.9585v5.7168h2.0278v1.3145H0v-1.3145H2.2285V4.3467Zm1.8687-3.2393c0,.1523-.0278,.2959-.083,.4297-.0557,.1338-.1328,.25-.2319,.3486-.0996,.0996-.2158,.1777-.3496,.2354s-.2793,.0869-.436,.0869-.3032-.0293-.4395-.0869-.2539-.1357-.353-.2354c-.0991-.0986-.1763-.2148-.2319-.3486-.0552-.1338-.083-.2773-.083-.4297s.0278-.2949,.083-.4287c.0557-.1338,.1328-.252,.2319-.3535,.0991-.1006,.2168-.1807,.353-.2383s.2827-.0869,.4395-.0869,.3022,.0293,.436,.0869,.25,.1377,.3496,.2383c.0991,.1016,.1763,.2197,.2319,.3535,.0552,.1338,.083,.2764,.083,.4287Z" fill="white"/>
       </svg>
     </button>
-    <div id="myModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">×</span>
-            <h2 style="text-align: center;">Интерактивная карта горнолыжных курортов Сочи</h2>
-            <h2>Для поворота карты зажмите правую кнопку мыши.</h2>
-            <h3>Для ориентирования карты на север нажмите на значок компаса в правом верхнем углу.</h3>
-            <p>Карта выполнена в рамках выпускной квалификационной работы на кафедре визуализации геоданных и картографического дизайна МИИГАиК.</p>
-            <p>Студент: Халлук А.Д.</p>
-            <p>Руководитель: Ковалева О.В., доцент, к.т.н.</p>
-            <p>2025 г.</p>
+    <div id="myModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-content">
+        <button class="close" type="button" aria-label="Закрыть окно" onclick="closeModal()">×</button>
+
+        <div class="modal-heading">
+          <span class="modal-eyebrow">Интерактивный картографический проект</span>
+          <h2 id="modal-title">Горные курорты Сочи: путешествие в любое время года</h2>
+          <p class="modal-lead">
+            Интерактивная туристская карта горных курортов Сочи,
+            созданная для знакомства с территорией и планирования поездки.
+          </p>
         </div>
+
+        <section class="modal-section">
+          <h3>Идея проекта</h3>
+          <p>
+            Горные курорты Сочи привлекательны не только в зимний сезон.
+            Зимой территория становится центром горнолыжного отдыха, а летом
+            предлагает маршруты для прогулок, активного отдыха и знакомства
+            с природными и туристическими объектами. Карта объединяет эти
+            возможности в одном интерфейсе и позволяет изучать территорию
+            с учётом выбранного сезона.
+          </p>
+          <p>
+            Два тематических оформления – <strong>«Зима»</strong> и
+            <strong>«Лето»</strong> – отражают сезонную специфику курортов:
+            при переключении меняется представление тематических объектов,
+            маршрутов и инфраструктуры.
+          </p>
+        </section>
+
+        <section class="modal-section">
+          <h3>Возможности карты</h3>
+          <div class="modal-feature-grid">
+            <article class="modal-feature">
+              <span class="modal-feature-mark winter-mark">❄</span>
+              <div>
+                <h4>Зимний сезон</h4>
+                <p>Горнолыжные трассы по категориям сложности, подъёмники и объекты курортной инфраструктуры.</p>
+              </div>
+            </article>
+            <article class="modal-feature">
+              <span class="modal-feature-mark summer-mark">☀</span>
+              <div>
+                <h4>Летний сезон</h4>
+                <p>Пешеходные и туристические маршруты, подъёмники и объекты курортной инфраструктуры.</p>
+              </div>
+            </article>
+            <article class="modal-feature">
+              <span class="modal-feature-mark">⌕</span>
+              <div>
+                <h4>Поиск и навигация</h4>
+                <p>Поиск объектов по названию, тематический список и переход к выбранному объекту на карте.</p>
+              </div>
+            </article>
+            <article class="modal-feature">
+              <span class="modal-feature-mark">ⓘ</span>
+              <div>
+                <h4>Информация об объектах</h4>
+                <p>Карточки с описаниями, характеристиками, контактами и ссылками на дополнительные сведения.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="modal-section modal-howto">
+          <h3>Управление картой</h3>
+          <ul>
+            <li><strong>Перемещение:</strong> перетаскивайте карту левой кнопкой мыши.</li>
+            <li><strong>Наклон и поворот:</strong> удерживайте правую кнопку мыши и перемещайте курсор.</li>
+            <li><strong>Ориентация на север:</strong> нажмите на компас в блоке навигации справа.</li>
+            <li><strong>Информация:</strong> нажмите на значок объекта, чтобы открыть его карточку.</li>
+            <li><strong>Сезон:</strong> выберите «Зима» или «Лето» в переключателе в верхней части карты.</li>
+          </ul>
+        </section>
+
+        <footer class="modal-credits">
+          <div>
+            <span class="modal-eyebrow">Выпускная квалификационная работа</span>
+            <p><strong>МИИГАиК</strong> · Кафедра визуализации геоданных и картографического дизайна</p>
+          </div>
+          <div class="modal-author">
+            <p><strong>Студент:</strong> Халлук А.Д.</p>
+            <p><strong>Руководитель:</strong> Ковалева О.В., доцент, к.т.н.</p>
+            <p><strong>2025 год</strong></p>
+          </div>
+        </footer>
+      </div>
     </div>
     <div id="snow_button">
       <input id="snowControl" type="checkbox">
@@ -423,10 +951,7 @@
   <script>  
     mapboxgl.accessToken = 'pk.eyJ1IjoiYW50b24xNzA5IiwiYSI6ImNtdjJ0d3k1ZTBneWIyd3NnZ2pkeHBjMmcifQ.dmDMGMCCr-PLCO8chbU3lg';
 
-    const mapStyles = {
-      winter: 'mapbox://styles/anton1709/cma3pi52l001101sl9276h1hr?fresh=true',
-      summer: 'mapbox://styles/anton1709/cma5phtll008s01r49whe3zv7?fresh=true'
-    };
+    const combinedStyle = 'mapbox://styles/anton1709/cmxhz0k4g000001pd8895acca?fresh=true';
 
     const groupByStyle = {
       winter: ['green', 'blue', 'red', 'black', 'gondola1', 'chair1', 'bugel1', 'hotel', 'education_w', 'rental_w', 'poi', 'active', 'relax', 'info', 'hotel', 'cafe', 'hospital'],
@@ -439,13 +964,193 @@
     let currentPopup = null;
     let clickedOnFeature = false;
 
+    // Стабильный уникальный ключ: одинаковые name/id в разных наборах
+    // GeoJSON не должны выделяться одновременно.
+    function getFeatureHighlightId(feature) {
+      const props = feature.properties || {};
+      const coordinates = feature.geometry && feature.geometry.coordinates;
+      let firstPoint = coordinates;
+      while (Array.isArray(firstPoint) && firstPoint.length && Array.isArray(firstPoint[0])) {
+        firstPoint = firstPoint[0];
+      }
+      const anchor = Array.isArray(firstPoint)
+        ? firstPoint.slice(0, 2).join(',')
+        : '';
+      return [
+        props.source || 'unknown',
+        props.id == null ? '' : String(props.id),
+        props.group || '',
+        anchor
+      ].join('|');
+    }
+
+    function getCoordinatePairs(value, result = []) {
+      if (!Array.isArray(value)) return result;
+      if (value.length >= 2 && typeof value[0] === 'number' && typeof value[1] === 'number') {
+        result.push(value);
+      } else {
+        value.forEach(item => getCoordinatePairs(item, result));
+      }
+      return result;
+    }
+
+    function getMapLayerContext(layerId = '') {
+      const id = layerId.replace(/^(winter|summer)-/, '').replace(/ (copy|text)$/, '');
+      const context = { source: null, group: null };
+
+      if (id.startsWith('slopes-')) {
+        context.source = 'slopes';
+        context.group = id.replace('slopes-', '');
+      } else if (id.startsWith('trails-')) {
+        context.source = 'trails';
+        context.group = id.replace('trails-', '');
+      } else if (id.startsWith('lifts_w ')) {
+        context.source = 'lifts_w';
+        context.group = id.includes('gondola') ? 'gondola1' : id.includes('chair') ? 'chair1' : 'bugel1';
+      } else if (id.startsWith('lifts_s ')) {
+        context.source = 'lifts_s';
+        context.group = id.includes('gondola') ? 'gondola2' : 'chair2';
+      } else if (id === 'education_w2') {
+        context.source = 'point'; context.group = 'education_w';
+      } else if (id === 'rental_w2') {
+        context.source = 'point'; context.group = 'rental_w';
+      } else if (id === 'education_s3') {
+        context.source = 'point'; context.group = 'education_s';
+      } else if (id === 'rental_s3') {
+        context.source = 'point'; context.group = 'rental_s';
+      } else {
+        const pointLayerGroups = {
+          poi2: 'poi', poi3: 'poi',
+          active2: 'active', active3: 'active',
+          relax2: 'relax', relax3: 'relax',
+          info2: 'info', info3: 'info',
+          hotel2: 'hotel', hotel3: 'hotel',
+          cafe2: 'cafe', cafe3: 'cafe',
+          hospital2: 'hospital', hospital3: 'hospital'
+        };
+        if (pointLayerGroups[id]) {
+          context.source = 'point';
+          context.group = pointLayerGroups[id];
+        } else if (id === 'points-6l41lp') {
+          context.source = 'point';
+        }
+      }
+      return context;
+    }
+
+    function findGeoJSONFeatureForMapFeature(mapFeature) {
+      if (!geojsonData || !mapFeature || !mapFeature.geometry) return null;
+
+      const layerId = mapFeature.layer && mapFeature.layer.id ? mapFeature.layer.id : '';
+      const context = getMapLayerContext(layerId);
+      const mapName = mapFeature.properties && mapFeature.properties.name;
+      const mapCoords = getCoordinatePairs(mapFeature.geometry.coordinates || []);
+      const mapType = mapFeature.geometry.type;
+
+      let candidates = geojsonData.features.filter(feature => {
+        const props = feature.properties || {};
+        if (context.source && props.source !== context.source) return false;
+        if (context.group && props.group !== context.group) return false;
+
+        const candidateType = feature.geometry && feature.geometry.type;
+        const bothPoints = mapType === 'Point' && candidateType === 'Point';
+        const bothLines = ['LineString', 'MultiLineString'].includes(mapType) &&
+          ['LineString', 'MultiLineString'].includes(candidateType);
+        if (!bothPoints && !bothLines) return false;
+
+        return true;
+      });
+
+      if (mapName) {
+        const named = candidates.filter(feature => {
+          const props = feature.properties || {};
+          return props.name === mapName || props.full_name === mapName;
+        });
+        if (named.length) candidates = named;
+      }
+
+      if (!candidates.length) return null;
+      if (candidates.length === 1) return candidates[0];
+
+      // При повторяющихся названиях выбираем геометрию, ближайшую к
+      // реально нажатому векторному объекту.
+      if (mapCoords.length) {
+        let bestFeature = null;
+        let bestDistance = Infinity;
+        candidates.forEach(feature => {
+          const candidateCoords = getCoordinatePairs(feature.geometry.coordinates || []);
+          if (!candidateCoords.length) return;
+          let minDistance = Infinity;
+          mapCoords.forEach(a => candidateCoords.forEach(b => {
+            const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+            if (distance < minDistance) minDistance = distance;
+          }));
+          if (minDistance < bestDistance) {
+            bestDistance = minDistance;
+            bestFeature = feature;
+          }
+        });
+        if (bestFeature) return bestFeature;
+      }
+
+      return candidates[0];
+    }
+
+    function getTargetLayerForFeature(feature, clickedLayerId = '') {
+      const props = feature.properties || {};
+      const prefix = currentStyle + '-';
+      if (clickedLayerId) {
+        const rawId = clickedLayerId.replace(/^(winter|summer)-/, '');
+        const baseId = rawId
+          .replace(/ (copy|text)$/, '')
+          .replace(' icon ', ' ');
+        const candidates = [prefix + baseId, baseId, clickedLayerId];
+        const found = candidates.find(id => map.getLayer(id));
+        if (found) return found;
+      }
+
+      const source = props.source;
+      const group = props.group;
+      let layerId = null;
+      if (source === 'slopes') layerId = 'slopes-' + group;
+      else if (source === 'trails') layerId = 'trails-' + group;
+      else if (source === 'lifts_w') {
+        layerId = group === 'gondola1' ? 'lifts_w gondola' : group === 'chair1' ? 'lifts_w chair' : 'lifts_w bugel';
+      } else if (source === 'lifts_s') {
+        layerId = group === 'gondola2' ? 'lifts_s gondola' : 'lifts_s chair';
+      } else if (source === 'point') {
+        const pointLayers = {
+          education_w: 'education_w2', rental_w: 'rental_w2',
+          education_s: 'education_s3', rental_s: 'rental_s3',
+          poi: currentStyle === 'winter' ? 'poi2' : 'poi3',
+          active: currentStyle === 'winter' ? 'active2' : 'active3',
+          relax: currentStyle === 'winter' ? 'relax2' : 'relax3',
+          info: currentStyle === 'winter' ? 'info2' : 'info3',
+          hotel: currentStyle === 'winter' ? 'hotel2' : 'hotel3',
+          cafe: currentStyle === 'winter' ? 'cafe2' : 'cafe3',
+          hospital: currentStyle === 'winter' ? 'hospital2' : 'hospital3'
+        };
+        layerId = pointLayers[group];
+      }
+      if (!layerId) return null;
+      const candidates = [prefix + layerId, layerId];
+      return candidates.find(id => map.getLayer(id)) || null;
+    }
+
+    function moveHighlightBelowFeature(feature, clickedLayerId = '') {
+      const targetLayer = getTargetLayerForFeature(feature, clickedLayerId);
+      if (!targetLayer) return;
+      const highlightLayer = feature.geometry.type === 'Point' ? 'highlight-points' : 'highlight-lines';
+      if (map.getLayer(highlightLayer) && map.getLayer(targetLayer) && highlightLayer !== targetLayer) {
+        map.moveLayer(highlightLayer, targetLayer);
+      }
+    }
+
     function initMap(styleKey) {
       const center = map ? map.getCenter() : [40.306541, 43.661585];
       const zoom = map ? map.getZoom() : 11.75;
       const bearing = map ? map.getBearing() : -164;
       const pitch = map ? map.getPitch() : 60;
-
-      if (map) map.remove();
 
       const maxBounds = [
         [39.7080, 43.3840],
@@ -455,7 +1160,7 @@
       map = new mapboxgl.Map({
         container: 'map',
         projection: 'mercator',
-        style: mapStyles[styleKey],
+        style: combinedStyle,
         center: center,
         zoom: zoom,
         minZoom: 11.5,
@@ -467,22 +1172,127 @@
 
       map.addControl(new mapboxgl.FullscreenControl());
       map.addControl(new mapboxgl.NavigationControl());
+
+      // Информационная кнопка и переключатель снега становятся
+      // пользовательскими контролами Mapbox и располагаются
+      // автоматически сразу под NavigationControl.
+      const infoButton = document.querySelector('.button');
+      const snowButton = document.getElementById('snow_button');
+      const seasonalToolsControl = {
+        onAdd() {
+          const container = document.createElement('div');
+          container.className = 'mapboxgl-ctrl custom-map-tools';
+          container.appendChild(infoButton);
+          container.appendChild(snowButton);
+          return container;
+        },
+        onRemove() {
+          const mapContainer = document.getElementById('map');
+          mapContainer.appendChild(infoButton);
+          mapContainer.appendChild(snowButton);
+        }
+      };
+      map.addControl(seasonalToolsControl, 'top-right');
+
       map.addControl(new mapboxgl.ScaleControl(), 'bottom-right');
       
       const styleToggle = document.getElementById('style-toggle');
 
-      function updateSelectColor() {
-        styleToggle.classList.remove('winter', 'summer');
-        const selected = styleToggle.value;
-        if (selected === 'winter') {
-          styleToggle.classList.add('winter');
-        } else if (selected === 'summer') {
-          styleToggle.classList.add('summer');
+      function updateSeasonSlider() {
+        styleToggle.classList.toggle('winter', currentStyle === 'winter');
+        styleToggle.classList.toggle('summer', currentStyle === 'summer');
+        const seasonLabel = styleToggle.querySelector('.season-switch-label');
+        if (seasonLabel) {
+          seasonLabel.textContent = currentStyle === 'winter' ? 'ЗИМА' : 'ЛЕТО';
+        }
+
+        styleToggle.setAttribute('aria-checked', String(currentStyle === 'summer'));
+      }
+
+      function changeSeason(nextStyle) {
+        if (nextStyle !== 'winter' && nextStyle !== 'summer') return;
+        if (nextStyle === currentStyle) return;
+
+        currentStyle = nextStyle;
+        updateSeasonSlider();
+        setSeasonFolders(currentStyle);
+
+        if (geojsonData) updateGeojsonLayer(geojsonData);
+
+        toggleSnow(false);
+        updateSnowButton();
+        updateSnowButtonVisibility();
+      }
+
+      // Нажатие в любой точке переключателя меняет сезон.
+      styleToggle.addEventListener('click', () => {
+        changeSeason(currentStyle === 'winter' ? 'summer' : 'winter');
+      });
+
+      // Поддержка клавиатуры: Enter и Space переключают сезон так же, как мышь.
+      styleToggle.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          changeSeason(currentStyle === 'winter' ? 'summer' : 'winter');
+        }
+      });
+
+      updateSeasonSlider();
+
+      // Переключаем видимость слоёв внутри папок, не вызывая map.setStyle().
+      function setSeasonFolders(activeSeason) {
+        if (!map.isStyleLoaded()) return;
+        const style = map.getStyle();
+        const groups = (style.metadata && style.metadata['mapbox:groups']) || {};
+        const groupEntries = Object.entries(groups);
+
+        const findGroupId = (name) => {
+          const found = groupEntries.find(([, group]) =>
+            group && typeof group.name === 'string' &&
+            group.name.trim().toLowerCase() === name.toLowerCase()
+          );
+          return found ? found[0] : null;
+        };
+
+        const winterGroupId = findGroupId('Winter');
+        const summerGroupId = findGroupId('Summer');
+        let changed = 0;
+
+        style.layers.forEach(layer => {
+          const groupRef = layer.metadata && layer.metadata['mapbox:group'];
+          const groupRefs = Array.isArray(groupRef) ? groupRef : [groupRef];
+
+          let season = null;
+          if (winterGroupId && groupRefs.includes(winterGroupId)) season = 'winter';
+          if (summerGroupId && groupRefs.includes(summerGroupId)) season = 'summer';
+
+          // Запасной вариант на случай, если API стиля не вернёт metadata групп.
+          if (!season) {
+            if (layer.id.startsWith('winter-')) season = 'winter';
+            else if (layer.id.startsWith('summer-')) season = 'summer';
+          }
+
+          if (!season) return;
+
+          // Единственный слой, который должен оставаться выключенным в зимней папке.
+          const keepHidden = layer.id === 'winter-landuse copy';
+          const visibility = season === activeSeason && !keepHidden ? 'visible' : 'none';
+
+          if (map.getLayer(layer.id)) {
+            map.setLayoutProperty(layer.id, 'visibility', visibility);
+            changed++;
+          }
+        });
+
+        if (!changed) {
+          console.warn('Не найдены слои папок Winter/Summer. Проверьте mapbox:groups и ID слоёв в стиле.');
         }
       }
 
-      styleToggle.addEventListener('change', updateSelectColor);
-      updateSelectColor();
+      function updateSnowButtonVisibility() {
+        document.getElementById('snow_button').style.display =
+          currentStyle === 'winter' ? 'block' : 'none';
+      }
 
       const zoomBasedReveal = (value) => {
               return [
@@ -497,69 +1307,41 @@
             };
 
     let snowEnabled = false;
-
     const snowControl = document.getElementById('snowControl');
-        let layerVisible = true;
-        let isWinterStyle = styleToggle.value === 'winter';
-		
-        snowControl.addEventListener('click', () => {
-            if (layerVisible) {
-				map.setSnow({
-				density: zoomBasedReveal(0.85),
-                intensity: 1.0,
-                'center-thinning': 0.1,
-                direction: [0, 50],
-                opacity: 1.0,
-                color: `#ffffff`,
-                'flake-size': 0.71,
-                vignette: zoomBasedReveal(0.3),
-                'vignette-color': `#ffffff`
-            });
-            } else {
-				map.setSnow(false);
-            }
-            layerVisible = !layerVisible;
-        });
 
-        function toggleSnow(enabled) {
-        if (enabled) {
-            map.setSnow(true);
-        } else {
-            map.setSnow(false);
-        }
+    function toggleSnow(enabled) {
+      snowEnabled = Boolean(enabled) && currentStyle === 'winter';
+      snowControl.checked = snowEnabled;
+
+      if (snowEnabled) {
+        map.setSnow({
+          density: zoomBasedReveal(0.85),
+          intensity: 1.0,
+          'center-thinning': 0.1,
+          direction: [0, 50],
+          opacity: 1.0,
+          color: '#ffffff',
+          'flake-size': 0.71,
+          vignette: zoomBasedReveal(0.3),
+          'vignette-color': '#ffffff'
+        });
+      } else {
+        map.setSnow(false);
+      }
     }
 
-    
+    snowControl.addEventListener('change', function () {
+      toggleSnow(this.checked);
+    });
 
     function updateSnowButton() {
-        const snowControl = document.getElementById("snowControl");
-        snowControl.checked = snowEnabled;
+      snowControl.checked = snowEnabled;
     }
-
-    document.getElementById("snowControl").addEventListener("change", function () {
-        snowEnabled = this.checked;
-        toggleSnow(snowEnabled);
-    });
-
-    document.getElementById("style-toggle").addEventListener("change", function (event) {
-        const selectedStyle = event.target.value;
-
-        if (selectedStyle === 'winter') {
-            map.setStyle(winter);
-            snowEnabled = true;
-        } else {
-            map.setStyle(summer);
-            snowEnabled = false;
-        }
-
-        toggleSnow(snowEnabled);
-        updateSnowButton();
-    });
 
     updateSnowButton();
 		
     	map.on('zoom', () => {
-			if (map.getZoom() >= 11 && isWinterStyle) {
+			if (map.getZoom() >= 11 && currentStyle === 'winter') {
 				document.getElementById('snow_button').style.display = 'block';
 			} else {
 				document.getElementById('snow_button').style.display = 'none';
@@ -572,18 +1354,23 @@
 
     map.on('pitchend', () => {
         const pitch = map.getPitch();
+        // Эти два слоя общие для сезонов: их ID остаются без префиксов.
+        const resortMain = 'resort-86j90e';
+        const resortCopy = 'resort-86j90e copy';
+
         if (pitch >= 0 && pitch <= 30) {
-            map.setLayoutProperty('resort-86j90e', 'visibility', 'visible');
-            map.setLayoutProperty('resort-86j90e copy', 'visibility', 'none');
+            if (map.getLayer(resortMain)) map.setLayoutProperty(resortMain, 'visibility', 'visible');
+            if (map.getLayer(resortCopy)) map.setLayoutProperty(resortCopy, 'visibility', 'none');
         } else {
-            map.setLayoutProperty('resort-86j90e', 'visibility', 'none');
-            map.setLayoutProperty('resort-86j90e copy', 'visibility', 'visible');
+            if (map.getLayer(resortMain)) map.setLayoutProperty(resortMain, 'visibility', 'none');
+            if (map.getLayer(resortCopy)) map.setLayoutProperty(resortCopy, 'visibility', 'visible');
         }
     });
 
-    let geojsonData = null;
-
     map.on('load', () => {
+      setSeasonFolders(currentStyle);
+      updateSnowButtonVisibility();
+
       Promise.all([
         fetch('slopes.geojson').then(res => res.json()),
         fetch('trails.geojson').then(res => res.json()),
@@ -603,6 +1390,10 @@
           features: [...slopesData.features, ...trailsData.features, ...lifts_wData.features, ...lifts_sData.features, ...pointData.features]
         };
 
+        combinedData.features.forEach(feature => {
+          feature.properties._highlight_id = getFeatureHighlightId(feature);
+        });
+
         geojsonData = combinedData;
 
         updateGeojsonLayer(combinedData);
@@ -613,6 +1404,7 @@
 
       map.on('pitch', () => {
         const pitch = map.getPitch();
+        // Общий слой points-6l41lp намеренно остаётся без сезонного префикса.
         const layerId = 'points-6l41lp';
         const newIcon = pitch > 30 ? 'roza_hutor_line' : 'castle1';
 
@@ -623,36 +1415,74 @@
       });
 
 
-      const my_layers = ['lifts_w gondola', 'lifts_w gondola copy', 'lifts_w icon gondola', 'lifts_w chair', 'lifts_w chair copy', 'lifts_w icon chair',
-      'lifts_w bugel', 'lifts_w bugel copy', 'lifts_w icon bugel', 'lifts_s gondola', 'lifts_s gondola copy', 'lifts_s icon gondola', 
+      const baseInteractiveLayers = ['lifts_w gondola', 'lifts_w gondola copy', 'lifts_w icon gondola', 'lifts_w chair', 'lifts_w chair copy', 'lifts_w icon chair',
+      'lifts_w bugel', 'lifts_w bugel copy', 'lifts_w icon bugel', 'lifts_s gondola', 'lifts_s gondola copy', 'lifts_s icon gondola',
       'lifts_s chair', 'lifts_s chair copy', 'lifts_s icon chair', 'resort-86j90e copy', 'resort-86j90e', 'slopes-black', 'slopes-black copy', 'slopes-black text',
       'slopes-red', 'slopes-red copy', 'slopes-red text', 'slopes-blue', 'slopes-blue copy', 'slopes-blue text', 'slopes-green', 'slopes-green copy', 'slopes-green text',
       'trails-expert', 'trails-expert copy', 'trails-expert text', 'trails-hard', 'trails-hard copy', 'trails-hard text', 'trails-medium', 'trails-medium copy', 'trails-medium text',
-      'trails-easy', 'trails-easy copy', 'trails-easy text', 'education_w2', 'rental_w2', 'poi2', 'active2', 'relax2', 'info2', 'hotel2', 'cafe2', 'hospital2',
-      'education_s3', 'rental_s3', 'poi3', 'active3', 'relax3', 'info3', 'hotel3', 'cafe3', 'hospital3']
+      'trails-easy', 'trails-easy copy', 'trails-easy text', 'points-6l41lp', 'education_w2', 'rental_w2', 'poi2', 'active2', 'relax2', 'info2', 'hotel2', 'cafe2', 'hospital2',
+      'education_s3', 'rental_s3', 'poi3', 'active3', 'relax3', 'info3', 'hotel3', 'cafe3', 'hospital3'];
+      // Эти три ID общие для обоих сезонов и не получают префиксы.
+      const sharedLayerIds = new Set([
+        'resort-86j90e',
+        'resort-86j90e copy',
+        'points-6l41lp'
+      ]);
+      const my_layers = [...new Set(baseInteractiveLayers.flatMap(id =>
+        sharedLayerIds.has(id) ? [id] : ['winter-' + id, 'summer-' + id]
+      ))].filter(id => map.getLayer(id));
 
       map.on('click', my_layers, (e) => {
-        const featureFromMap = e.features[0];
+        const renderedFeatures = e.features || [];
         clickedOnFeature = true;
 
-        let matchedFeature = null;
-        if (geojsonData) {
-          matchedFeature = geojsonData.features.find(f => {
-            if (f.properties.name && featureFromMap.properties.name) {
-              return f.properties.name === featureFromMap.properties.name;
-            }
-            if (f.geometry.type === 'Point' && featureFromMap.geometry.type === 'Point') {
-              const [fx, fy] = f.geometry.coordinates;
-              const [mx, my] = featureFromMap.geometry.coordinates;
-              return Math.abs(fx - mx) < 0.0001 && Math.abs(fy - my) < 0.0001;
-            }
-            return false;
-          });
+        if (!renderedFeatures.length) return;
+
+        // Курортные иконки обрабатываем напрямую:
+        // не подменяем их похожими объектами из GeoJSON.
+        const resortFeature = renderedFeatures.find(f =>
+          f.layer &&
+          (
+            f.layer.id === 'resort-86j90e' ||
+            f.layer.id === 'resort-86j90e copy'
+          )
+        );
+
+        if (resortFeature) {
+          flyToFeature(
+            resortFeature,
+            false,
+            resortFeature.layer.id
+          );
+          return;
         }
 
-        const feature = matchedFeature || featureFromMap;
-          flyToFeature(feature, false);
-        });
+        // Для остальных объектов используем сопоставление с GeoJSON.
+        let matchedFeature = null;
+        let clickedMapFeature = null;
+
+        for (const renderedFeature of renderedFeatures) {
+          const match = findGeoJSONFeatureForMapFeature(renderedFeature);
+
+          if (match) {
+            matchedFeature = match;
+            clickedMapFeature = renderedFeature;
+            break;
+          }
+        }
+
+        const feature = matchedFeature || renderedFeatures[0];
+
+        if (feature) {
+          flyToFeature(
+            feature,
+            false,
+            clickedMapFeature && clickedMapFeature.layer
+              ? clickedMapFeature.layer.id
+              : feature.layer ? feature.layer.id : ''
+          );
+        }
+      });
 
         map.on('mouseenter', my_layers, () => {
           map.getCanvas().style.cursor = 'pointer';
@@ -667,8 +1497,8 @@
               const popup = document.getElementById('custom-popup');
               popup.classList.remove('show');
               popup.style.display = 'none';
-              map.setFilter('highlight-points', ['==', 'name', '']);
-              map.setFilter('highlight-lines', ['==', 'name', '']);
+              map.setFilter('highlight-points', ['==', '_highlight_id', '']);
+              map.setFilter('highlight-lines', ['==', '_highlight_id', '']);
             }
             clickedOnFeature = false;
           }, 0);
@@ -681,14 +1511,75 @@
 
       const filtered = {
         type: 'FeatureCollection',
-        features: data.features.filter(f => allowedGroups.includes(f.properties.group))
+        features: data.features
+          .filter(f => allowedGroups.includes(f.properties.group))
+          .map(f => {
+            const feature = {
+              ...f,
+              properties: { ...f.properties }
+            };
+            feature.properties._highlight_id = getFeatureHighlightId(feature);
+            return feature;
+          })
+      };
+
+      const pointData = {
+        type: 'FeatureCollection',
+        features: filtered.features.filter(f => f.geometry.type === 'Point')
+      };
+      const lineData = {
+        type: 'FeatureCollection',
+        features: filtered.features.filter(f =>
+          f.geometry.type === 'LineString' || f.geometry.type === 'MultiLineString'
+        )
       };
 
       if (!map.getSource('custom-points')) {
-        map.addSource('custom-points', { type: 'geojson', data: filtered });
+        map.addSource('custom-points', { type: 'geojson', data: pointData });
+      } else {
+        map.getSource('custom-points').setData(pointData);
       }
-      if (filtered.features.some(f => f.geometry.type === 'LineString')) {
-        map.addSource('custom-lines', { type: 'geojson', data: filtered });
+
+      if (!map.getSource('custom-lines')) {
+        map.addSource('custom-lines', { type: 'geojson', data: lineData });
+      } else {
+        map.getSource('custom-lines').setData(lineData);
+      }
+
+      if (!map.getLayer('highlight-points')) {
+        map.addLayer({
+          id: 'highlight-points',
+          type: 'circle',
+          source: 'custom-points',
+          filter: ['==', '_highlight_id', ''],
+          layout: {
+            'circle-pitch-alignment': 'map'
+          },
+          paint: {
+            'circle-radius': 14,
+            'circle-color': '#FFFF00',
+            'circle-opacity': 0.5,
+            'circle-blur': 0.5,
+            'circle-stroke-width': 2,
+            'circle-stroke-color': '#FFFF00',
+            'circle-stroke-opacity': 0.8
+          }
+        }, map.getLayer('building-extrusion') ? 'building-extrusion' : undefined);
+      }
+
+      if (!map.getLayer('highlight-lines')) {
+        map.addLayer({
+          id: 'highlight-lines',
+          type: 'line',
+          source: 'custom-lines',
+          filter: ['==', '_highlight_id', ''],
+          paint: {
+            'line-color': '#FFFF00',
+            'line-width': 8,
+            'line-opacity': 0.75,
+            'line-blur': 1
+          }
+        }, map.getLayer('building-extrusion') ? 'building-extrusion' : undefined);
       }
 
       setupObjectList(filtered.features);
@@ -858,6 +1749,9 @@
               const li = document.createElement('li');
               li.textContent = name;
               li.addEventListener('click', () => {
+                const legendPanel = document.getElementById('legend');
+                reopenLegendAfterPopupClose = window.matchMedia('(max-width: 700px)').matches
+                  && legendPanel && !legendPanel.classList.contains('hidden');
                 flyToFeature(f, true);
               });
               ul.appendChild(li);
@@ -918,8 +1812,11 @@
 
       const layersToToggle = layers[currentStyle][group] || [];
       layersToToggle.forEach(layerId => {
-        if (map.getLayer(layerId)) {
-          map.setLayoutProperty(layerId, 'visibility', visibility);
+        const actualLayerId = map.getLayer(currentStyle + '-' + layerId)
+          ? currentStyle + '-' + layerId
+          : layerId;
+        if (map.getLayer(actualLayerId)) {
+          map.setLayoutProperty(actualLayerId, 'visibility', visibility);
         }
       });
     }
@@ -934,9 +1831,14 @@
 
       if (!map.getSource('custom-points')) {
         map.addSource('custom-points', { type: 'geojson', data: filtered });
+      } else {
+        map.getSource('custom-points').setData(filtered);
       }
-      if (filtered.features.some(f => f.geometry.type === 'LineString')) {
+
+      if (!map.getSource('custom-lines')) {
         map.addSource('custom-lines', { type: 'geojson', data: filtered });
+      } else {
+        map.getSource('custom-lines').setData(filtered);
       }
 
       if (!map.getLayer('highlight-points')) {
@@ -944,7 +1846,7 @@
           id: 'highlight-points',
           type: 'circle',
           source: 'custom-points',
-          filter: ['==', 'name', ''],
+          filter: ['==', '_highlight_id', ''],
           layout: {
             'circle-pitch-alignment': 'map'
           },
@@ -957,7 +1859,7 @@
             'circle-stroke-color': '#FFFF00',
             'circle-stroke-opacity': 0.8
           }
-        }, 'building-extrusion');
+        }, map.getLayer('building-extrusion') ? 'building-extrusion' : undefined);
       }
 
       if (!map.getLayer('highlight-lines')) {
@@ -965,69 +1867,125 @@
           id: 'highlight-lines',
           type: 'line',
           source: 'custom-lines',
-          filter: ['==', 'name', ''],
+          filter: ['==', '_highlight_id', ''],
           paint: {
             'line-color': '#FFFF00',
             'line-width': 6,
             'line-opacity': 0.8,
             'line-blur': 0.5
           }
-        }, 'building-extrusion');
+        }, map.getLayer('building-extrusion') ? 'building-extrusion' : undefined);
       }
 
       setupObjectList(filtered.features);
       setupSearch(filtered.features);
     }
 
-    function flyToFeature(feature, fly = true) {
-    let bounds;
+    // Запоминаем, была ли карточка открыта выбором объекта непосредственно из мобильной легенды.
+    let reopenLegendAfterPopupClose = false;
 
+    function flyToFeature(feature, fly = true, clickedLayerId = '') {
+      const geometry = feature && feature.geometry;
+      if (!geometry) return;
+
+      const isMobileMap = window.matchMedia('(max-width: 700px)').matches;
       const currentPitch = map.getPitch();
       const currentBearing = map.getBearing();
+      const mobileVerticalOffset = isMobileMap
+        ? -Math.round(window.innerHeight * 0.20)
+        : 0;
+      const cameraOffset = isMobileMap ? [0, mobileVerticalOffset] : [100, 0];
 
-      if (feature.geometry.type === 'Point') {
-        const coordinates = feature.geometry.coordinates;
-        bounds = new mapboxgl.LngLatBounds(coordinates, coordinates);
-      } else if (feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString') {
-        bounds = new mapboxgl.LngLatBounds();
+      // Собираем координаты рекурсивно: это поддерживает линии, полигоны,
+      // мультигеометрии и GeometryCollection, а не только Point/LineString.
+      const bounds = new mapboxgl.LngLatBounds();
+      const extendCoordinates = (coordinates) => {
+        if (!Array.isArray(coordinates) || coordinates.length === 0) return;
+        if (typeof coordinates[0] === 'number' && typeof coordinates[1] === 'number') {
+          const lng = Number(coordinates[0]);
+          const lat = Number(coordinates[1]);
+          if (Number.isFinite(lng) && Number.isFinite(lat) && Math.abs(lng) <= 180 && Math.abs(lat) <= 90) {
+            bounds.extend([lng, lat]);
+          }
+          return;
+        }
+        coordinates.forEach(extendCoordinates);
+      };
 
-        if (feature.geometry.type === 'LineString') {
-          feature.geometry.coordinates.forEach(coord => {
-            bounds.extend(coord);
+      if (geometry.type === 'GeometryCollection' && Array.isArray(geometry.geometries)) {
+        geometry.geometries.forEach(item => extendCoordinates(item && item.coordinates));
+      } else {
+        extendCoordinates(geometry.coordinates);
+      }
+
+      if (fly && !bounds.isEmpty()) {
+        // Останавливаем незавершённый перелёт перед новым выбором: это устраняет
+        // рывки при быстрых последовательных кликах по результатам поиска/легенды.
+        map.stop();
+
+        const animationOptions = {
+          essential: true,
+          offset: cameraOffset,
+          pitch: currentPitch,
+          bearing: currentBearing,
+          duration: 1150,
+          easing: t => t * (2 - t),
+          curve: 1.35,
+          speed: 1.05
+        };
+
+        if (geometry.type === 'Point') {
+          // Для точки fitBounds создаёт вырожденный прямоугольник и может
+          // давать резкие скачки масштаба. flyTo с явным zoom работает плавнее.
+          const coordinates = geometry.coordinates;
+          const targetZoom = Math.max(map.getZoom(), 15.5);
+          map.flyTo({
+            ...animationOptions,
+            center: [coordinates[0], coordinates[1]],
+            zoom: Math.min(targetZoom, 17)
           });
-        } else if (feature.geometry.type === 'MultiLineString') {
-          feature.geometry.coordinates.forEach(line => {
-            line.forEach(coord => {
-              bounds.extend(coord);
-            });
+        } else {
+          map.fitBounds(bounds, {
+            ...animationOptions,
+            padding: isMobileMap
+              ? { top: 36, bottom: 36, left: 24, right: 24 }
+              : { top: 20, bottom: 20, left: 20, right: 20 },
+            maxZoom: 15.5
           });
         }
       }
 
-      if (fly) {
-        map.fitBounds(bounds, {
-          padding: { top: 20, bottom: 20, left: 20, right: 20 },
-          essential: true,
-          offset: [100, 0],
-          maxZoom: 16.5,
-          pitch: currentPitch,
-          bearing: currentBearing
-        });
-      }
+      const highlightId = feature.properties && feature.properties._highlight_id
+        ? feature.properties._highlight_id
+        : '';
 
-      const featureName = feature.properties.name || '';
       if (feature.geometry.type === 'Point') {
-        map.setFilter('highlight-points', ['==', 'name', featureName]);
-        map.setFilter('highlight-lines', ['==', 'name', '']);
+        map.setFilter('highlight-points', ['==', '_highlight_id', highlightId]);
+        map.setFilter('highlight-lines', ['==', '_highlight_id', '']);
       } else if (feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString') {
-        map.setFilter('highlight-lines', ['==', 'name', featureName]);
-        map.setFilter('highlight-points', ['==', 'name', '']);
+        map.setFilter('highlight-lines', ['==', '_highlight_id', highlightId]);
+        map.setFilter('highlight-points', ['==', '_highlight_id', '']);
       }
+      moveHighlightBelowFeature(feature, clickedLayerId);
 
       if (currentPopup) currentPopup.remove();
 
       const props = feature.properties;
       let html;
+
+      // На телефоне карточка объекта и легенда не должны открываться одновременно.
+      if (window.matchMedia('(max-width: 700px)').matches) {
+        const mobileLegend = document.getElementById('legend');
+        const mobileLegendButton = document.getElementById('toggle-legend-btn');
+        if (mobileLegend && !mobileLegend.classList.contains('hidden')) {
+          mobileLegend.classList.add('hidden');
+          if (mobileLegendButton) {
+            mobileLegendButton.classList.add('closed');
+            mobileLegendButton.setAttribute('aria-expanded', 'false');
+            mobileLegendButton.setAttribute('aria-label', 'Показать условные обозначения');
+          }
+        }
+      }
 
       switch (props.group) {
         case 'roza_hutor':
@@ -1172,8 +2130,18 @@
       document.getElementById('popup-close').addEventListener('click', () => {
         popup.classList.remove('show');
         popup.style.display = 'none';
-        map.setFilter('highlight-points', ['==', 'name', '']);
-        map.setFilter('highlight-lines', ['==', 'name', '']);
+
+        // Если карточка была открыта из легенды, возвращаем легенду после закрытия карточки.
+        if (reopenLegendAfterPopupClose && window.matchMedia('(max-width: 700px)').matches) {
+          const legendPanel = document.getElementById('legend');
+          if (legendPanel) legendPanel.classList.remove('hidden');
+          if (typeof syncLegendButton === 'function') syncLegendButton();
+          if (typeof updatePopupPosition === 'function') updatePopupPosition();
+        }
+        reopenLegendAfterPopupClose = false;
+
+        map.setFilter('highlight-points', ['==', '_highlight_id', '']);
+        map.setFilter('highlight-lines', ['==', '_highlight_id', '']);
       });
     }
 
@@ -1181,7 +2149,7 @@
       const input = document.getElementById('search-input');
       const results = document.getElementById('search-results');
 
-      input.addEventListener('input', () => {
+      input.oninput = () => {
         const query = input.value.trim().toLowerCase();
         results.innerHTML = '';
         if (query.length < 2) return;
@@ -1191,53 +2159,84 @@
           const div = document.createElement('div');
           div.textContent = f.properties.name;
           div.addEventListener('click', () => {
+            const legendPanel = document.getElementById('legend');
+            reopenLegendAfterPopupClose = window.matchMedia('(max-width: 700px)').matches
+              && legendPanel && !legendPanel.classList.contains('hidden');
             flyToFeature(f);
             input.value = '';
             results.innerHTML = '';
           });
           results.appendChild(div);
         });
-      });
+      };
     }
     
       const legend = document.getElementById('legend');
       const toggleBtn = document.getElementById('toggle-legend-btn');
       const popup = document.getElementById('custom-popup');
 
-      toggleBtn.addEventListener('click', () => {
-        legend.classList.toggle('hidden');
-        toggleBtn.classList.toggle('closed');
+      const mobileLayout = window.matchMedia('(max-width: 700px)');
+      let wasMobileLayout = mobileLayout.matches;
 
+      // На телефоне карта открывается без панели легенды, чтобы не закрывать обзор.
+      if (mobileLayout.matches) {
+        legend.classList.add('hidden');
+        toggleBtn.classList.add('closed');
+      }
+
+      function syncLegendButton() {
+        const isOpen = !legend.classList.contains('hidden');
+        toggleBtn.classList.toggle('closed', !isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        toggleBtn.setAttribute('aria-label', isOpen ? 'Скрыть условные обозначения' : 'Показать условные обозначения');
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const willOpen = legend.classList.contains('hidden');
+        if (willOpen && mobileLayout.matches && popup) {
+          popup.classList.remove('show');
+          popup.style.display = 'none';
+        }
+        legend.classList.toggle('hidden');
+        syncLegendButton();
         updatePopupPosition();
       });
 
       function updatePopupPosition() {
-      const btnRect = toggleBtn.getBoundingClientRect();
-      const offsetTop = btnRect.bottom + 10 + window.scrollY;
+        const btnRect = toggleBtn.getBoundingClientRect();
+        const offsetTop = btnRect.bottom + 10 + window.scrollY;
 
-      if (legend.classList.contains('hidden')) {
-        popup.style.left = `${btnRect.left}px`;
-        popup.style.top = `${offsetTop}px`;
-      } else {
-        popup.style.left = '330px';
-        popup.style.top = '10px';
-      }
-    }
-
-      updatePopupPosition();
-
-      const styleToggle = document.getElementById('style-toggle');
-      const snowButton = document.getElementById('snow_button');
-
-      function updateSnowButtonVisibility() {
-        if (styleToggle.value === 'winter') {
-          snowButton.style.display = 'block';
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          // На мобильном карточка объекта появляется снизу и не перекрывает верхние кнопки.
+          popup.style.left = '10px';
+          popup.style.right = '10px';
+          popup.style.top = 'auto';
+          popup.style.bottom = 'max(12px, env(safe-area-inset-bottom))';
         } else {
-          snowButton.style.display = 'none';
+          popup.style.right = 'auto';
+          popup.style.bottom = 'auto';
+          if (legend.classList.contains('hidden')) {
+            popup.style.left = `${btnRect.left}px`;
+            popup.style.top = `${offsetTop}px`;
+          } else {
+            popup.style.left = '330px';
+            popup.style.top = '10px';
+          }
         }
       }
 
-      updateSnowButtonVisibility();
+      syncLegendButton();
+      updatePopupPosition();
+      window.addEventListener('resize', () => {
+        // При смене типа экрана возвращаем подходящее начальное состояние легенды.
+        if (mobileLayout.matches !== wasMobileLayout) {
+          if (mobileLayout.matches) legend.classList.add('hidden');
+          else legend.classList.remove('hidden');
+          wasMobileLayout = mobileLayout.matches;
+        }
+        syncLegendButton();
+        updatePopupPosition();
+      });
 
       function openModal() {
             document.getElementById('myModal').style.display = 'flex';
@@ -1247,23 +2246,17 @@
             document.getElementById('myModal').style.display = 'none';
         }
 
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeModal();
+        });
+
         window.onclick = function(event) {
             if (event.target == document.getElementById('myModal')) {
                 closeModal();
             }
         }
 
-      styleToggle.addEventListener('change', updateSnowButtonVisibility);
-
-      window.addEventListener("DOMContentLoaded", updateSnowButtonVisibility);
-
-      
-        document.getElementById('style-toggle').addEventListener('change', (e) => {
-          currentStyle = e.target.value;
-          initMap(currentStyle);
-        });
-
-        initMap(currentStyle);
+initMap(currentStyle);
   </script>
 </body>
 </html>
